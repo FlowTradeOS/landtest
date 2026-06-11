@@ -1,0 +1,441 @@
+bash
+cat > /mnt/user-data/outputs/flowtrade-landing.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowTrade Journal — Forex Trading Journal in Notion</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#C9A84C;--gold-light:#F5C842;--gold-dim:rgba(201,168,76,0.15);
+  --bg:#050508;--text:#F0EDE6;--muted:#6B6B80;--border:rgba(255,255,255,0.07);
+  --green:#3DBA7A;--red:#E05555;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* ── ANIMATED GRADIENT MESH ── */
+.mesh{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.mesh-blob{position:absolute;border-radius:50%;filter:blur(80px);animation:float 12s ease-in-out infinite;opacity:0.55;}
+.mesh-blob:nth-child(1){width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,0.18),transparent 70%);top:-100px;left:-100px;animation-delay:0s;animation-duration:14s;}
+.mesh-blob:nth-child(2){width:500px;height:500px;background:radial-gradient(circle,rgba(61,186,122,0.1),transparent 70%);top:30%;right:-50px;animation-delay:-5s;animation-duration:11s;}
+.mesh-blob:nth-child(3){width:700px;height:700px;background:radial-gradient(circle,rgba(80,60,180,0.12),transparent 70%);bottom:-100px;left:30%;animation-delay:-8s;animation-duration:16s;}
+.mesh-blob:nth-child(4){width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,0.1),transparent 70%);bottom:20%;right:20%;animation-delay:-3s;animation-duration:13s;}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1);}25%{transform:translate(30px,-40px) scale(1.05);}50%{transform:translate(-20px,30px) scale(0.95);}75%{transform:translate(40px,20px) scale(1.02);};}
+
+/* ── GLASS ── */
+.glass{background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px;}
+.glass-card{background:rgba(255,255,255,0.04);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;transition:all 0.3s ease;}
+.glass-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(201,168,76,0.25);transform:translateY(-3px);}
+
+/* ── LAYOUT ── */
+.wrap{position:relative;z-index:1;}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:all 0.3s ease;}
+nav.scrolled{background:rgba(5,5,8,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-size:18px;font-weight:800;letter-spacing:-0.5px;}
+.nav-logo span{color:var(--gold-light);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{background:var(--gold);color:#000;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;text-decoration:none;}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;};}
+.hero h1{font-size:52px;font-weight:800;letter-spacing:-2px;line-height:1.1;margin-bottom:20px;}
+.hero h1 .gold{color:var(--gold-light);}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.75;margin-bottom:32px;max-width:440px;}
+.hero-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.btn-primary{background:var(--gold);color:#000;border:none;border-radius:10px;padding:14px 28px;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,0.25);}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:14px 28px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s;text-decoration:none;}
+.btn-secondary:hover{border-color:rgba(201,168,76,0.3);color:var(--gold);}
+.hero-note{font-size:12px;color:var(--muted);margin-top:14px;}
+
+/* Hero visual */
+.hero-visual{position:relative;}
+.hero-screen{border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 40px 80px rgba(0,0,0,0.6);}
+.screen-bar{background:#111;padding:10px 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);}
+.screen-dot{width:8px;height:8px;border-radius:50%;}
+.screen-url{font-size:11px;color:var(--muted);margin-left:8px;font-family:monospace;}
+.screen-content{background:#0E0E0E;height:280px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.screen-placeholder{font-size:12px;color:#333;}
+
+/* Floating cards */
+.float-card{position:absolute;padding:10px 14px;border-radius:10px;font-size:11px;font-weight:600;animation:floatCard 6s ease-in-out infinite;}
+.float-card-1{background:rgba(61,186,122,0.15);border:1px solid rgba(61,186,122,0.3);color:#3DBA7A;top:15%;right:-20px;animation-delay:0s;}
+.float-card-2{background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);color:var(--gold);bottom:20%;left:-20px;animation-delay:-3s;}
+.float-card-3{background:rgba(80,60,180,0.15);border:1px solid rgba(100,80,200,0.3);color:#A090F0;top:50%;right:-30px;animation-delay:-1.5s;}
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);};}
+
+/* ── STATS BAR ── */
+.stats-bar{padding:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+.stat-num{font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--text);}
+.stat-num.gold{color:var(--gold-light);}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px;}
+
+/* ── SECTIONS ── */
+section{padding:96px 0;}
+.section-eyebrow{font-size:11px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.18em;margin-bottom:14px;text-align:center;}
+.section-title{font-size:40px;font-weight:800;letter-spacing:-1.5px;line-height:1.15;text-align:center;margin-bottom:14px;}
+.section-title .gold{color:var(--gold-light);}
+.section-sub{font-size:15px;color:var(--muted);text-align:center;max-width:520px;margin:0 auto 56px;line-height:1.7;}
+
+/* ── FEATURES ── */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.feat-card{padding:24px;}
+.feat-icon-wrap{width:40px;height:40px;border-radius:10px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;}
+.feat-title{font-size:15px;font-weight:700;margin-bottom:6px;letter-spacing:-0.2px;}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.65;}
+
+/* ── SCREENSHOTS ── */
+.screenshots-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.ss-wrap{border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:all 0.3s;}
+.ss-wrap:hover{border-color:rgba(201,168,76,0.25);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.4);}
+.ss-header{background:#111;padding:8px 12px;display:flex;align-items:center;gap:5px;}
+.ss-dot{width:7px;height:7px;border-radius:50%;}
+.ss-title{font-size:11px;color:var(--muted);margin-left:6px;}
+.ss-content{background:#0E0E0E;height:160px;display:flex;align-items:center;justify-content:center;}
+.ss-text{font-size:11px;color:#2A2A2A;}
+
+/* ── PRICING ── */
+.pricing-wrap{max-width:480px;margin:0 auto;}
+.pricing-card{padding:40px;text-align:center;border:1px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.03);}
+.price-badge{display:inline-block;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;}
+.price-amount{font-size:64px;font-weight:800;letter-spacing:-3px;color:var(--text);line-height:1;margin-bottom:4px;}
+.price-note{font-size:13px;color:var(--muted);margin-bottom:28px;}
+.price-features{text-align:left;margin-bottom:28px;}
+.price-feat{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);}
+.price-feat:last-child{border-bottom:none;}
+.price-feat::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;font-size:13px;}
+.price-btn{display:block;width:100%;background:var(--gold);color:#000;border:none;border-radius:10px;padding:16px;font-size:15px;font-weight:800;cursor:pointer;transition:all 0.2s;text-decoration:none;text-align:center;letter-spacing:0.02em;}
+.price-btn:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,0.3);}
+.price-guarantee{font-size:11px;color:var(--muted);margin-top:14px;}
+
+/* ── TESTIMONIALS ── */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.testi-card{padding:22px;}
+.testi-stars{color:var(--gold);font-size:13px;margin-bottom:12px;}
+.testi-text{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:32px;height:32px;border-radius:50%;background:rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold);}
+.testi-name{font-size:12px;font-weight:600;}
+.testi-role{font-size:11px;color:var(--muted);}
+
+/* ── FINAL CTA ── */
+.final-cta{text-align:center;padding:96px 0;}
+.final-cta h2{font-size:44px;font-weight:800;letter-spacing:-1.5px;margin-bottom:16px;}
+.final-cta h2 .gold{color:var(--gold-light);}
+.final-cta p{font-size:15px;color:var(--muted);margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.7;}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;}
+.footer-logo{font-size:15px;font-weight:700;margin-bottom:8px;}
+.footer-logo span{color:var(--gold-light);}
+.footer-text{font-size:12px;color:var(--muted);}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0;}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- MESH BACKGROUND -->
+<div class="mesh">
+  <div class="mesh-blob"></div>
+  <div class="mesh-blob"></div>
+  <div class="mesh-blob"></div>
+  <div class="mesh-blob"></div>
+</div>
+
+<div class="wrap">
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo">Flow<span>Trade</span></div>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <a href="#pricing" class="nav-cta">Get Journal →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left fade-up">
+        <div class="hero-badge"><div class="badge-dot"></div>Forex Trading Journal</div>
+        <h1>Trade with<br><span class="gold">discipline.</span><br>Track what matters.</h1>
+        <p class="hero-sub">The complete Forex trading journal built in Notion. Stats calculated automatically. No spreadsheets. No manual formulas. Just clarity.</p>
+        <div class="hero-btns">
+          <a href="#pricing" class="btn-primary">Get FlowTrade Journal →</a>
+          <a href="#features" class="btn-secondary">See what's inside</a>
+        </div>
+        <p class="hero-note">One-time payment · Free Notion account required · Lifetime updates</p>
+      </div>
+      <div class="hero-visual fade-up" style="transition-delay:0.15s;">
+        <div class="hero-screen glass">
+          <div class="screen-bar">
+            <div class="screen-dot" style="background:#E05555;"></div>
+            <div class="screen-dot" style="background:#F5C842;"></div>
+            <div class="screen-dot" style="background:#3DBA7A;"></div>
+            <span class="screen-url">notion.so · FlowTrade Journal</span>
+          </div>
+          <div class="screen-content">
+            <span class="screen-placeholder">[ Dashboard Screenshot ]</span>
+          </div>
+        </div>
+        <div class="float-card float-card-1">✅ Win Rate: 68%</div>
+        <div class="float-card float-card-2">📊 Total PnL: +$5,486</div>
+        <div class="float-card float-card-3">⏰ London: OPEN</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-inner fade-up">
+      <div><div class="stat-num gold">8+</div><div class="stat-label">Features included</div></div>
+      <div><div class="stat-num">Auto</div><div class="stat-label">Stats calculated</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Years pre-loaded</div></div>
+      <div><div class="stat-num">Free</div><div class="stat-label">Notion account</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-eyebrow fade-up">What's included</div>
+    <h2 class="section-title fade-up">Everything a serious<br><span class="gold">Forex trader needs.</span></h2>
+    <p class="section-sub fade-up">Built for both beginner and intermediate traders. No setup required — duplicate and start logging trades in minutes.</p>
+    <div class="features-grid">
+      <div class="feat-card glass-card fade-up">
+        <div class="feat-icon-wrap">📋</div>
+        <div class="feat-title">Trade Log</div>
+        <div class="feat-desc">Log every trade with automatic R:R calculation. Win, Loss and BE tracked separately for accurate stats.</div>
+      </div>
+      <div class="feat-card glass-card fade-up" style="transition-delay:0.05s;">
+        <div class="feat-icon-wrap">📊</div>
+        <div class="feat-title">Monthly Overview</div>
+        <div class="feat-desc">Total PnL, Win Rate, Wins and Losses calculated automatically. Organized by year — 2026 through 2028.</div>
+      </div>
+      <div class="feat-card glass-card fade-up" style="transition-delay:0.1s;">
+        <div class="feat-icon-wrap">⏰</div>
+        <div class="feat-title">Live Session Clocks</div>
+        <div class="feat-desc">Real-time clocks for London, New York and Tokyo. OPEN/CLOSED status updates automatically every second.</div>
+      </div>
+      <div class="feat-card glass-card fade-up" style="transition-delay:0.15s;">
+        <div class="feat-icon-wrap">🧮</div>
+        <div class="feat-title">Calculators</div>
+        <div class="feat-desc">Position size and risk management calculators built directly into your journal. 20+ instruments supported.</div>
+      </div>
+      <div class="feat-card glass-card fade-up" style="transition-delay:0.2s;">
+        <div class="feat-icon-wrap">✅</div>
+        <div class="feat-title">Trading Routine</div>
+        <div class="feat-desc">Daily habit tracker with automatic score. Build the discipline that separates consistent traders from the rest.</div>
+      </div>
+      <div class="feat-card glass-card fade-up" style="transition-delay:0.25s;">
+        <div class="feat-icon-wrap">📚</div>
+        <div class="feat-title">Education Guides</div>
+        <div class="feat-desc">Two in-depth guides included: The Psychology of Execution and the Prop Firm Execution System.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCREENSHOTS -->
+<section id="screenshots">
+  <div class="container">
+    <div class="section-eyebrow fade-up">Inside the journal</div>
+    <h2 class="section-title fade-up">See it in <span class="gold">action.</span></h2>
+    <p class="section-sub fade-up">Every page is designed for clarity. No clutter, no confusion — just the information you need to trade better.</p>
+    <div class="screenshots-grid fade-up">
+      <div class="ss-wrap">
+        <div class="ss-header">
+          <div class="ss-dot" style="background:#E05555;"></div>
+          <div class="ss-dot" style="background:#F5C842;"></div>
+          <div class="ss-dot" style="background:#3DBA7A;"></div>
+          <span class="ss-title">Dashboard</span>
+        </div>
+        <div class="ss-content"><span class="ss-text">[ Screenshot ]</span></div>
+      </div>
+      <div class="ss-wrap">
+        <div class="ss-header">
+          <div class="ss-dot" style="background:#E05555;"></div>
+          <div class="ss-dot" style="background:#F5C842;"></div>
+          <div class="ss-dot" style="background:#3DBA7A;"></div>
+          <span class="ss-title">Monthly Overview</span>
+        </div>
+        <div class="ss-content"><span class="ss-text">[ Screenshot ]</span></div>
+      </div>
+      <div class="ss-wrap">
+        <div class="ss-header">
+          <div class="ss-dot" style="background:#E05555;"></div>
+          <div class="ss-dot" style="background:#F5C842;"></div>
+          <div class="ss-dot" style="background:#3DBA7A;"></div>
+          <span class="ss-title">Trade Log</span>
+        </div>
+        <div class="ss-content"><span class="ss-text">[ Screenshot ]</span></div>
+      </div>
+      <div class="ss-wrap">
+        <div class="ss-header">
+          <div class="ss-dot" style="background:#E05555;"></div>
+          <div class="ss-dot" style="background:#F5C842;"></div>
+          <div class="ss-dot" style="background:#3DBA7A;"></div>
+          <span class="ss-title">Calculators</span>
+        </div>
+        <div class="ss-content"><span class="ss-text">[ Screenshot ]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow fade-up">Testimonials</div>
+    <h2 class="section-title fade-up">Traders who use <span class="gold">FlowTrade.</span></h2>
+    <p class="section-sub fade-up">Add your real reviews here after your first sales.</p>
+    <div class="testimonials-grid">
+      <div class="testi-card glass-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Finally a journal that actually calculates everything automatically. My win rate tracking has never been this accurate."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">JD</div>
+          <div><div class="testi-name">John D.</div><div class="testi-role">Forex Trader · London</div></div>
+        </div>
+      </div>
+      <div class="testi-card glass-card fade-up" style="transition-delay:0.05s;">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"The session clocks and position size calculator alone are worth the price. Everything I need in one place."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">MK</div>
+          <div><div class="testi-name">Maria K.</div><div class="testi-role">Prop Trader · Berlin</div></div>
+        </div>
+      </div>
+      <div class="testi-card glass-card fade-up" style="transition-delay:0.1s;">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"The psychology guides alone changed how I approach trading. Highly recommend this to any serious trader."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">AR</div>
+          <div><div class="testi-name">Alex R.</div><div class="testi-role">Trader · New York</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-eyebrow fade-up">Pricing</div>
+    <h2 class="section-title fade-up">One payment.<br><span class="gold">Yours forever.</span></h2>
+    <p class="section-sub fade-up">No subscriptions. No monthly fees. Pay once and use FlowTrade Journal for life.</p>
+    <div class="pricing-wrap fade-up">
+      <div class="pricing-card glass" style="border-radius:20px;">
+        <div class="price-badge">Most Complete</div>
+        <div class="price-amount">$29</div>
+        <div class="price-note">One-time payment · Lifetime updates included</div>
+        <div class="price-features">
+          <div class="price-feat">Trade Log with automatic R:R & Win Rate</div>
+          <div class="price-feat">Monthly Overview 2026 — 2028</div>
+          <div class="price-feat">Overall Stats dashboard</div>
+          <div class="price-feat">Position Size & Risk Management Calculator</div>
+          <div class="price-feat">Live Session Clocks — London, NY, Tokyo</div>
+          <div class="price-feat">Trading Routine with daily score</div>
+          <div class="price-feat">Weekly Review tracker</div>
+          <div class="price-feat">Psychology of Execution guide</div>
+          <div class="price-feat">Prop Firm Execution System guide</div>
+          <div class="price-feat">How to Use guide included</div>
+          <div class="price-feat">Lifetime updates — free forever</div>
+        </div>
+        <a href="YOUR_GUMROAD_LINK" class="price-btn">Get FlowTrade Journal →</a>
+        <p class="price-guarantee">Requires a free Notion account · Setup takes less than 2 minutes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <div class="container">
+    <h2 class="fade-up">Ready to trade with<br><span class="gold">discipline?</span></h2>
+    <p class="fade-up">Join traders who track every trade, analyze every mistake, and grow every month.</p>
+    <a href="YOUR_GUMROAD_LINK" class="btn-primary fade-up" style="font-size:15px;padding:16px 32px;">Get FlowTrade Journal — $29 →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Flow<span>Trade</span></div>
+    <div class="footer-text">© 2026 FlowTrade Journal · Forex Trading Journal built in Notion</div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', function() {
+  var nav = document.getElementById('nav');
+  if(window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// Fade up on scroll
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(function(el) {
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done - $(wc -c < /mnt/user-data/outputs/flowtrade-landing.html) bytes"
+
